@@ -97,7 +97,7 @@ class MySQLDataSource extends AbstractConvenientSQLDataSource implements DataSou
 		return $this->execute($this->generator->generateDelete($criteria));
 	}
 
-	function execute($sql, array $parameters = null) {
+	function execute($sql, ?array $parameters = null) {
 		if ($parameters) $sql = $this->generator->interpolateParameters($sql, $parameters);
 
 		if ($this->logger) {
@@ -135,7 +135,7 @@ class MySQLDataSource extends AbstractConvenientSQLDataSource implements DataSou
 		return new RelationalCriteria($this);
 	}
 
-	function query($sql, array $parameters = null) {
+	function query($sql, ?array $parameters = null) {
 
 		if ($parameters) $sql = $this->generator->interpolateParameters($sql, $parameters);
 
@@ -170,7 +170,7 @@ class MySQLDataSource extends AbstractConvenientSQLDataSource implements DataSou
 		return $this->querySQLCursor($this->generator->generateSelect($criteria));
 	}
 
-	function querySQLCursor($sql, array $parameters = null) {
+	function querySQLCursor($sql, ?array $parameters = null) {
 
 		if ($parameters) $sql = $this->generator->interpolateParameters($sql, $parameters);
 
@@ -228,7 +228,7 @@ class MySQLDataSource extends AbstractConvenientSQLDataSource implements DataSou
 					case self::TYPE_DOUBLE:
 					case self::TYPE_FLOAT:
 					case self::TYPE_DECIMAL:
-						$value = (double) $value;
+						$value = (float) $value;
 						continue 2;
 					case self::TYPE_DATE:
 					case self::TYPE_DATETIME:
